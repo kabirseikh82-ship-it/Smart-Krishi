@@ -1,4 +1,5 @@
 
+
 name: Build Smart Krishi APK
 
 on:
@@ -9,10 +10,12 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Extract Flutter project
+        run: unzip -o Smart_Krishi_2_0_Source.zip -d .
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -26,14 +29,16 @@ jobs:
           channel: stable
 
       - name: Get dependencies
+        working-directory: Smart_Krishi_2_0_Source
         run: flutter pub get
 
       - name: Build APK
+        working-directory: Smart_Krishi_2_0_Source
         run: flutter build apk --release
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Smart-Krishi-APK
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: Smart_Krishi_2_0_Source/build/app/outputs/flutter-apk/app-release.apk
           
